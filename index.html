@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAI Eval Framework — Autonomee</title>
+
+  <!-- Google Fonts - Autonomee Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+/*
+ * Autonomee.ai Presentation Theme
+ */
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-card: #111111;
+  --bg-card-hover: #1a1a1a;
+  --accent: #7b8fa8;
+  --accent-light: #9bb0c9;
+  --accent-glow: rgba(123, 143, 168, 0.15);
+  --success: #7b9a7b;
+  --warning: #c9a85b;
+  --error: #c97b7b;
+  --text-primary: #f5f4f0;
+  --text-secondary: #a8a8a8;
+  --text-muted: #666666;
+  --border: #2a2a2a;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 60px;
+}
+
+html, body {
+  background: var(--bg-dark) !important;
+  color: var(--text-primary);
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal-viewport {
+  background: var(--bg-dark) !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px) !important;
+  background-size: 60px 60px !important;
+}
+
+.reveal {
+  background: var(--bg-dark);
+  font-family: var(--font-sans);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.reveal .slides { text-align: left; }
+.reveal .slides section { padding: 0; background: var(--bg-dark); }
+
+.slide {
+  height: 100%;
+  width: 100%;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  position: relative;
+}
+
+.slide > * { position: relative; z-index: 1; }
+
+.slide--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide--section { background: transparent; }
+.slide--section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header__logo {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.02em;
+}
+
+.header__logo svg { width: 18px; height: 18px; color: var(--accent); }
+
+.header__nav { display: flex; gap: var(--spacing-md); align-items: center; }
+.header__nav-item { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; }
+
+.kicker {
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::after { content: ''; width: 40px; height: 1px; background: var(--accent); opacity: 0.5; }
+
+h1, .h1 {
+  font-family: var(--font-serif);
+  font-size: 3.8rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-primary);
+}
+
+h2, .h2 {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 var(--spacing-xs) 0;
+  letter-spacing: 0.02em;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 600px;
+}
+.muted { color: var(--text-muted); }
+.highlight, .accent-text { color: var(--accent); }
+
+code, .code {
+  font-family: var(--font-mono);
+  background: rgba(123, 143, 168, 0.1);
+  padding: 2px 8px;
+  font-size: 0.85em;
+  color: var(--accent-light);
+  border: 1px solid var(--border);
+}
+
+pre {
+  background: #0d0d0d;
+  border: 1px solid var(--border);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+pre code { background: none; padding: 0; border: none; color: var(--text-secondary); }
+
+.content { flex: 1; display: flex; flex-direction: column; }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+  flex: 1;
+}
+.split--60-40 { grid-template-columns: 1.5fr 1fr; }
+.split--40-60 { grid-template-columns: 1fr 1.5fr; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-md); }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--spacing-md); }
+
+.card {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: var(--spacing-md);
+  transition: all 0.3s ease;
+}
+.card:hover { background: var(--bg-card); border-color: var(--accent); }
+.card--featured { border-color: var(--accent); }
+
+.card__icon { width: 40px; height: 40px; margin-bottom: var(--spacing-sm); color: var(--accent); }
+.card__icon svg { width: 100%; height: 100%; stroke-width: 1.5; }
+.card__title { font-family: var(--font-sans); font-size: 1rem; font-weight: 500; margin-bottom: var(--spacing-xs); }
+.card__text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+.metric { text-align: center; padding: var(--spacing-md); border: 1px solid var(--border); transition: all 0.3s ease; }
+.metric:hover { border-color: var(--accent); }
+.metric__value {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+}
+.metric__label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.list { list-style: none; padding: 0; margin: 0; }
+.list li {
+  padding: var(--spacing-sm) 0;
+  padding-left: var(--spacing-lg);
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.list li:last-child { border-bottom: none; }
+.list li::before { content: '\2014'; position: absolute; left: 0; top: var(--spacing-sm); color: var(--accent); font-weight: 400; }
+.list--check li::before { content: '\2713'; color: var(--success); }
+.list--numbered { counter-reset: list-counter; }
+.list--numbered li { counter-increment: list-counter; }
+.list--numbered li::before { content: counter(list-counter, decimal-leading-zero); color: var(--accent); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.badge--success { color: var(--success); border-color: var(--success); }
+.badge--warning { color: var(--warning); border-color: var(--warning); }
+.badge--danger { color: var(--error); border-color: var(--error); }
+
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: var(--spacing-lg) 0;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+.timeline__item { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; flex: 1; }
+.timeline__year { font-family: var(--font-serif); font-size: 1.25rem; font-style: italic; color: var(--accent); margin-bottom: var(--spacing-sm); }
+.timeline__dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; margin-bottom: var(--spacing-sm); position: relative; z-index: 1; }
+.timeline__content { font-size: 0.85rem; color: var(--text-secondary); max-width: 180px; }
+
+.timeline__item--active .timeline__dot {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.timeline__item--active .timeline__year {
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); margin-top: var(--spacing-xl); }
+.contact-item { text-align: center; }
+.contact-item__label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--spacing-xs); }
+.contact-item__value { font-size: 0.95rem; color: var(--text-secondary); }
+
+.reveal .controls { color: var(--accent); }
+.reveal .progress { background: var(--border); height: 2px; }
+.reveal .progress span { background: var(--accent); }
+.reveal .slide-number { background: transparent; color: var(--text-muted); font-size: 12px; font-family: var(--font-mono); right: 20px; bottom: 20px; }
+
+.reveal .slides section .fragment { opacity: 0; transition: all 0.4s ease; }
+.reveal .slides section .fragment.visible { opacity: 1; }
+.reveal .slides section .fragment.fade-up { transform: translateY(20px); }
+.reveal .slides section .fragment.fade-up.visible { transform: translateY(0); }
+
+::selection { background: var(--accent); color: var(--bg-dark); }
+
+/* ===== CUSTOM STYLES FOR THIS DECK ===== */
+
+.table-minimal {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.table-minimal th {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.table-minimal td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.table-minimal tr:last-child td { border-bottom: none; }
+.table-minimal .pass-100 { color: var(--success); font-weight: 500; }
+.table-minimal .pass-90 { color: var(--accent-light); font-weight: 500; }
+.table-minimal .pass-low { color: var(--warning); font-weight: 500; }
+
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.flow-step {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 140px;
+  transition: all 0.3s ease;
+}
+.flow-step:hover { border-color: var(--accent); background: var(--bg-card); }
+.flow-step__label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.flow-step__name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-light);
+}
+.flow-arrow {
+  color: var(--accent);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.bug-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+.bug-card:hover { background: var(--bg-card); }
+.bug-card__severity {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border: 1px solid;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.bug-card__severity--critical { color: var(--error); border-color: var(--error); }
+.bug-card__severity--high { color: var(--warning); border-color: var(--warning); }
+.bug-card__severity--medium { color: var(--accent); border-color: var(--accent); }
+.bug-card__severity--low { color: var(--text-muted); border-color: var(--text-muted); }
+.bug-card__content { flex: 1; }
+.bug-card__title { font-weight: 500; font-size: 0.95rem; margin-bottom: 4px; }
+.bug-card__skill { font-size: 0.8rem; color: var(--text-muted); }
+.bug-card__status { font-size: 0.75rem; margin-top: 6px; }
+
+.phase-card {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.3s ease;
+}
+.phase-card:hover { background: var(--bg-card); border-color: var(--accent); }
+.phase-card--active { border-color: var(--success); }
+.phase-card__number {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.phase-card__title {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.phase-card__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.phase-card__items li {
+  padding: 6px 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding-left: 20px;
+  position: relative;
+}
+.phase-card__items li::before {
+  content: '\2014';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============ SLIDE 1: TITLE ============ -->
+      <section>
+        <div class="slide slide--center">
+          <div class="header">
+            <div class="header__logo">
+              <i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i>
+              Autonomee
+            </div>
+            <nav class="header__nav">
+              <span class="header__nav-item">PAI Infrastructure</span>
+              <span class="header__nav-item">March 2026</span>
+            </nav>
+          </div>
+          <div class="content flex-center" style="flex-direction: column; text-align: center;">
+            <p class="kicker" style="justify-content: center;">01 // Eval Framework</p>
+            <h1>Testing AI Skills<br><span class="accent-text">at Scale</span></h1>
+            <p class="lead" style="max-width: 640px; margin: 0 auto;">
+              How we built a self-healing evaluation system for 32 AI skills using Anthropic's skill-creator framework
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 2: THE PROBLEM ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">02 // The Problem</span></nav>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">The Problem</p>
+              <h2>Skills Break<br>Silently</h2>
+              <p class="lead">32 AI skills, 15 Notion databases, 13 MCP servers. No way to know when something breaks until a user hits it.</p>
+            </div>
+            <div>
+              <ul class="list list--numbered">
+                <li class="fragment">
+                  <strong>Wrong database IDs</strong><br>
+                  <span class="muted">Memory references drift as Notion evolves. Skills query ghost databases.</span>
+                </li>
+                <li class="fragment">
+                  <strong>Trashed resources</strong><br>
+                  <span class="muted">Databases get archived in Notion. Skills don't know they're gone.</span>
+                </li>
+                <li class="fragment">
+                  <strong>Filter mismatches</strong><br>
+                  <span class="muted">Skill docs say "status" filter but property is actually "select" type.</span>
+                </li>
+                <li class="fragment">
+                  <strong>Rate limits &amp; API drift</strong><br>
+                  <span class="muted">MCP servers change behavior. Reddit limits hit. No backoff logic.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 3: SECTION - WHAT WE BUILT ============ -->
+      <section>
+        <div class="slide slide--section slide--center">
+          <p class="kicker" style="justify-content: center;">02 // The Solution</p>
+          <h2>What We Built</h2>
+          <p class="lead muted" style="margin: 0 auto;">A three-phase eval system: test, gate, monitor</p>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 4: ARCHITECTURE ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">03 // Architecture</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">Architecture</p>
+            <h2>The Eval Pipeline</h2>
+            <div class="flow-diagram" style="margin-top: 40px;">
+              <div class="flow-step fragment fade-up">
+                <div class="flow-step__label">Source</div>
+                <div class="flow-step__name">evals.json</div>
+              </div>
+              <div class="flow-arrow fragment">&#8594;</div>
+              <div class="flow-step fragment fade-up">
+                <div class="flow-step__label">Runner</div>
+                <div class="flow-step__name">run-eval.ts</div>
+              </div>
+              <div class="flow-arrow fragment">&#8594;</div>
+              <div class="flow-step fragment fade-up">
+                <div class="flow-step__label">Executor</div>
+                <div class="flow-step__name">claude -p</div>
+              </div>
+              <div class="flow-arrow fragment">&#8594;</div>
+              <div class="flow-step fragment fade-up">
+                <div class="flow-step__label">Grader</div>
+                <div class="flow-step__name">LLM Judge</div>
+              </div>
+              <div class="flow-arrow fragment">&#8594;</div>
+              <div class="flow-step fragment fade-up">
+                <div class="flow-step__label">Output</div>
+                <div class="flow-step__name">benchmark.json</div>
+              </div>
+            </div>
+            <div style="margin-top: 48px;">
+              <div class="grid-3">
+                <div class="card fragment fade-up">
+                  <div class="card__icon"><i data-lucide="file-code"></i></div>
+                  <h4 class="card__title">Eval Definitions</h4>
+                  <p class="card__text">Each skill has <code>evals/evals.json</code> with prompts, expected outputs, and assertion expectations</p>
+                </div>
+                <div class="card fragment fade-up">
+                  <div class="card__icon"><i data-lucide="target"></i></div>
+                  <h4 class="card__title">Trigger Evals</h4>
+                  <p class="card__text">66 queries across 23 skills testing whether the correct skill activates for each user message</p>
+                </div>
+                <div class="card fragment fade-up">
+                  <div class="card__icon"><i data-lucide="git-branch"></i></div>
+                  <h4 class="card__title">With vs Without</h4>
+                  <p class="card__text">Every eval runs with and without the skill loaded to measure the skill's actual contribution</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 5: THE STACK ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">04 // Stack</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">The Stack</p>
+            <h2>Built on Anthropic's<br>Skill-Creator</h2>
+            <div class="grid-2" style="margin-top: 32px;">
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="github"></i></div>
+                <h4 class="card__title">anthropics/skills</h4>
+                <p class="card__text">Anthropic's official skill evaluation framework. Python scripts for running eval loops, aggregating benchmarks, and generating reports.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="terminal"></i></div>
+                <h4 class="card__title">run-eval.ts</h4>
+                <p class="card__text">Our TypeScript wrapper. Creates workspaces, manages iterations, generates consolidated reports across all 5 evaluated skills.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="cpu"></i></div>
+                <h4 class="card__title">Claude Opus 4.6</h4>
+                <p class="card__text">Both the executor (runs skill prompts) and the judge (grades outputs against expectations). LLM-as-judge pattern.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="database"></i></div>
+                <h4 class="card__title">Live Infrastructure</h4>
+                <p class="card__text">Evals hit real systems: Notion databases, WordPress staging, Reddit via MCP, Google Workspace. No mocks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 6: HOW IT WORKS ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">05 // How It Works</span></nav>
+          </div>
+          <div class="split--60-40 split">
+            <div>
+              <p class="kicker">How It Works</p>
+              <h2>Run, Grade, Fix</h2>
+              <div style="margin-top: 24px;">
+                <ul class="list list--numbered">
+                  <li class="fragment">
+                    <strong>Define assertions</strong><br>
+                    <span class="muted">Each eval has a prompt and a list of expectations the output must satisfy</span>
+                  </li>
+                  <li class="fragment">
+                    <strong>Execute via <code>claude -p</code></strong><br>
+                    <span class="muted">The prompt runs in a real Claude Code session with the skill loaded</span>
+                  </li>
+                  <li class="fragment">
+                    <strong>LLM-as-judge grades</strong><br>
+                    <span class="muted">A second Claude pass checks each expectation against the actual output</span>
+                  </li>
+                  <li class="fragment">
+                    <strong>Aggregate into benchmark</strong><br>
+                    <span class="muted">pass@3 (capability) and pass^3 (reliability) scores computed per skill</span>
+                  </li>
+                  <li class="fragment">
+                    <strong>Fix &amp; re-run</strong><br>
+                    <span class="muted">Failures point to real bugs. Fix the skill, run again, track improvement</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <pre style="font-size: 0.75em; margin-top: 20px;"><code>// evals/evals.json
+{
+  "skill_name": "NotionPM",
+  "evals": [{
+    "id": 1,
+    "prompt": "What tasks are on
+      my plate this week?",
+    "expectations": [
+      "Queries Tasks database",
+      "Filters by status active",
+      "Groups by priority",
+      "Shows due dates",
+      "No API errors"
+    ]
+  }]
+}</code></pre>
+              <pre style="font-size: 0.75em; margin-top: 12px;"><code># Run evals
+bun run run-eval.ts NotionPM
+
+# Aggregate results
+python -m scripts.aggregate_benchmark \
+  workspaces/NotionPM/iteration-1 \
+  --skill-name NotionPM</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 7: METRICS ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">06 // Metrics</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">What We Track</p>
+            <h2>Five Dimensions</h2>
+            <div class="grid-5" style="margin-top: 48px;">
+              <div class="metric fragment">
+                <div class="metric__value" style="font-size: 1.6rem;">p@3</div>
+                <div class="metric__label">Capability</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value" style="font-size: 1.6rem;">p^3</div>
+                <div class="metric__label">Reliability</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value" style="font-size: 1.6rem;"><i data-lucide="target" style="width:28px;height:28px;color:var(--accent)"></i></div>
+                <div class="metric__label">Trigger Accuracy</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value" style="font-size: 1.6rem;"><i data-lucide="mic" style="width:28px;height:28px;color:var(--accent)"></i></div>
+                <div class="metric__label">Voice Match</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value" style="font-size: 1.6rem;"><i data-lucide="clock" style="width:28px;height:28px;color:var(--accent)"></i></div>
+                <div class="metric__label">Latency</div>
+              </div>
+            </div>
+            <div style="margin-top: 48px;">
+              <div class="grid-2">
+                <div class="card">
+                  <h4 class="card__title">pass@3 &mdash; Capability</h4>
+                  <p class="card__text">Can the skill succeed at least once in 3 attempts? Measures raw ability regardless of consistency.</p>
+                </div>
+                <div class="card">
+                  <h4 class="card__title">pass^3 &mdash; Reliability</h4>
+                  <p class="card__text">Does the skill succeed all 3 times? Measures production-readiness and consistency under repeated use.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 8: SECTION - PHASE 1 RESULTS ============ -->
+      <section>
+        <div class="slide slide--section slide--center">
+          <p class="kicker" style="justify-content: center;">03 // Results</p>
+          <h2>Phase 1 Results</h2>
+          <p class="lead muted" style="margin: 0 auto;">March 16, 2026 &mdash; First consolidated benchmark</p>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 9: HEADLINE METRICS ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">07 // Phase 1</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">Phase 1 Benchmark</p>
+            <h2>The Numbers</h2>
+            <div class="metrics" style="margin-top: 48px;">
+              <div class="metric fragment">
+                <div class="metric__value">91.2%</div>
+                <div class="metric__label">Overall Pass Rate</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value">5</div>
+                <div class="metric__label">Skills Evaluated</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value">226</div>
+                <div class="metric__label">Expectations</div>
+              </div>
+              <div class="metric fragment">
+                <div class="metric__value">4</div>
+                <div class="metric__label">Bugs Discovered</div>
+              </div>
+            </div>
+            <div style="margin-top: 48px;">
+              <table class="table-minimal">
+                <thead>
+                  <tr>
+                    <th>Skill</th>
+                    <th>Pass Rate</th>
+                    <th>Evals</th>
+                    <th>Expectations</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="fragment">
+                    <td>NotionPM</td>
+                    <td class="pass-100">100%</td>
+                    <td>10</td>
+                    <td>45</td>
+                    <td><span class="badge badge--success">Perfect</span></td>
+                  </tr>
+                  <tr class="fragment">
+                    <td>WordPress</td>
+                    <td class="pass-100">100%</td>
+                    <td>6</td>
+                    <td>31</td>
+                    <td><span class="badge badge--success">Perfect</span></td>
+                  </tr>
+                  <tr class="fragment">
+                    <td>DeepResearch</td>
+                    <td class="pass-90">92%</td>
+                    <td>8</td>
+                    <td>53</td>
+                    <td><span class="badge">Rate limit</span></td>
+                  </tr>
+                  <tr class="fragment">
+                    <td>ShortFormEngine</td>
+                    <td class="pass-low">84%</td>
+                    <td>8</td>
+                    <td>48</td>
+                    <td><span class="badge badge--warning">Wrong DB ID</span></td>
+                  </tr>
+                  <tr class="fragment">
+                    <td>ContentMachine</td>
+                    <td class="pass-low">78%</td>
+                    <td>8</td>
+                    <td>49</td>
+                    <td><span class="badge badge--danger">Trashed DB</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 10: BUGS FOUND ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">08 // Bugs Found</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">Real Bugs, Real Fixes</p>
+            <h2>4 Bugs in One Session</h2>
+            <p class="lead" style="margin-bottom: 32px;">Infrastructure issues, not prompting quality &mdash; the biggest failure mode</p>
+            <div class="bug-card fragment fade-up">
+              <div class="bug-card__severity bug-card__severity--critical">Critical</div>
+              <div class="bug-card__content">
+                <div class="bug-card__title">Content Ideas database archived in Notion trash</div>
+                <div class="bug-card__skill">ContentMachine &mdash; idea capture writing to a deleted database</div>
+                <div class="bug-card__status"><span class="badge badge--success">Fixed</span> Redirected to Social Media Posts DB view</div>
+              </div>
+            </div>
+            <div class="bug-card fragment fade-up">
+              <div class="bug-card__severity bug-card__severity--high">High</div>
+              <div class="bug-card__content">
+                <div class="bug-card__title">Wrong Notion DB ID in memory (30f6da51 &#8594; 31b6da51)</div>
+                <div class="bug-card__skill">ShortFormEngine &mdash; 6 files referenced incorrect database</div>
+                <div class="bug-card__status"><span class="badge badge--success">Fixed</span> Updated across all 6 files</div>
+              </div>
+            </div>
+            <div class="bug-card fragment fade-up">
+              <div class="bug-card__severity bug-card__severity--medium">Medium</div>
+              <div class="bug-card__content">
+                <div class="bug-card__title">Filter type mismatch (status vs select)</div>
+                <div class="bug-card__skill">NotionPM &mdash; SKILL.md documented wrong filter type</div>
+                <div class="bug-card__status"><span class="badge badge--success">Fixed</span> Added filter type reference table</div>
+              </div>
+            </div>
+            <div class="bug-card fragment fade-up">
+              <div class="bug-card__severity bug-card__severity--low">Low</div>
+              <div class="bug-card__content">
+                <div class="bug-card__title">Reddit MCP rate limit (10 req/min) with no backoff</div>
+                <div class="bug-card__skill">DeepResearch &mdash; 5th query consistently fails</div>
+                <div class="bug-card__status"><span class="badge badge--warning">Mitigated</span> Added backoff guidance to SKILL.md</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 11: KEY INSIGHT ============ -->
+      <section>
+        <div class="slide slide--section slide--center">
+          <h2 style="max-width: 800px; margin: 0 auto;">"Infrastructure issues &mdash; not prompting quality &mdash; are the biggest failure mode"</h2>
+          <p class="lead muted" style="margin: 24px auto 0;">Wrong database IDs, trashed resources, rate limits.<br>The skills themselves work. The plumbing breaks.</p>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 12: SECTION - FULL PLAN ============ -->
+      <section>
+        <div class="slide slide--section slide--center">
+          <p class="kicker" style="justify-content: center;">04 // The Full Plan</p>
+          <h2>Three Phases</h2>
+          <p class="lead muted" style="margin: 0 auto;">From reactive testing to proactive self-healing</p>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 13: THREE PHASES ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">09 // Roadmap</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">Roadmap</p>
+            <h2>Three Phases</h2>
+            <div class="grid-3" style="margin-top: 32px;">
+              <div class="phase-card phase-card--active fragment fade-up">
+                <div class="phase-card__number">01</div>
+                <div class="phase-card__title">Eval Framework</div>
+                <span class="badge badge--success" style="margin-bottom: 16px;">Complete</span>
+                <ul class="phase-card__items">
+                  <li>40 eval cases, 226 expectations</li>
+                  <li>66 trigger evals, 23 skills</li>
+                  <li>91.2% overall pass rate</li>
+                  <li>4 real bugs discovered &amp; fixed</li>
+                  <li>Consolidated benchmark reports</li>
+                </ul>
+              </div>
+              <div class="phase-card phase-card--active fragment fade-up">
+                <div class="phase-card__number">02</div>
+                <div class="phase-card__title">Quality Gate Hooks</div>
+                <span class="badge badge--success" style="margin-bottom: 16px;">Complete</span>
+                <ul class="phase-card__items">
+                  <li>PostToolUse hook on Notion MCP</li>
+                  <li>Validates filter types at runtime</li>
+                  <li>Catches deprecated DB IDs</li>
+                  <li>WordPress staging-first enforcement</li>
+                  <li>Business naming guard rails</li>
+                </ul>
+              </div>
+              <div class="phase-card phase-card--active fragment fade-up">
+                <div class="phase-card__number">03</div>
+                <div class="phase-card__title">Service Health</div>
+                <span class="badge badge--success" style="margin-bottom: 16px;">Complete</span>
+                <ul class="phase-card__items">
+                  <li>Health checker for all PAI services</li>
+                  <li>Mission Control dashboard integration</li>
+                  <li>Claude API status via RSS feed</li>
+                  <li>Live at dashboard.autonomee.ai</li>
+                  <li>Auto-detect service degradation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 14: QUALITY GATE DEEP DIVE ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">10 // Quality Gate</span></nav>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Phase 2</p>
+              <h2>Quality Gate<br>Hooks</h2>
+              <p class="lead">Runtime validation that fires on every Notion MCP call and Bash command. Catches bugs before they reach users.</p>
+              <div style="margin-top: 24px;">
+                <span class="badge" style="margin-right: 8px;">PostToolUse</span>
+                <span class="badge" style="margin-right: 8px;">Real-time</span>
+                <span class="badge">Zero-latency</span>
+              </div>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom: 16px;">
+                <h4 class="card__title">Notion Filter Validation</h4>
+                <p class="card__text">Checks that filter types match actual Notion property types. Catches "status vs select" errors before they cause silent failures.</p>
+              </div>
+              <div class="card" style="margin-bottom: 16px;">
+                <h4 class="card__title">Deprecated DB ID Detection</h4>
+                <p class="card__text">Maintains a blocklist of known-bad database IDs. Alerts immediately when a skill references a trashed or renamed resource.</p>
+              </div>
+              <div class="card" style="margin-bottom: 16px;">
+                <h4 class="card__title">WordPress Staging Guard</h4>
+                <p class="card__text">Enforces staging-first workflow. Blocks direct production writes unless explicitly approved.</p>
+              </div>
+              <div class="card">
+                <h4 class="card__title">Business Naming Rules</h4>
+                <p class="card__text">Catches "GoBot is open source" and other product naming violations before they reach content outputs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 15: SERVICE HEALTH ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">11 // Health Monitoring</span></nav>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Phase 3</p>
+              <h2>Service Health<br>Monitoring</h2>
+              <p class="lead">Always-on health checks for every PAI service. Integrated into Mission Control at <code>dashboard.autonomee.ai</code></p>
+            </div>
+            <div>
+              <ul class="list list--check">
+                <li class="fragment">
+                  <strong>Telegram Relay</strong><br>
+                  <span class="muted">Main bot daemon, smart check-in, morning briefing</span>
+                </li>
+                <li class="fragment">
+                  <strong>VPS Gateway</strong><br>
+                  <span class="muted">Always-on Telegram bot via Anthropic API</span>
+                </li>
+                <li class="fragment">
+                  <strong>Metrics Collector</strong><br>
+                  <span class="muted">YouTube + GitHub + Plausible daily aggregation</span>
+                </li>
+                <li class="fragment">
+                  <strong>Content Intelligence</strong><br>
+                  <span class="muted">Apple Notes scanner, performance collector</span>
+                </li>
+                <li class="fragment">
+                  <strong>Claude API Status</strong><br>
+                  <span class="muted">RSS feed integration with 2-minute cache</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 16: WHAT'S NEXT ============ -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">12 // Next Steps</span></nav>
+          </div>
+          <div class="content">
+            <p class="kicker">What's Next</p>
+            <h2>Expanding Coverage</h2>
+            <div class="grid-2" style="margin-top: 32px;">
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="layers"></i></div>
+                <h4 class="card__title">27 More Skills</h4>
+                <p class="card__text">Expand eval coverage from 5 to all 32 skills. Priority: Communication, GoogleWorkspace, ContentIntel, Packaging.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="repeat"></i></div>
+                <h4 class="card__title">Scheduled Eval Runs</h4>
+                <p class="card__text">Automated weekly eval runs via launchd. Track pass rate trends over time. Alert on regressions.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="sparkles"></i></div>
+                <h4 class="card__title">Self-Healing Loop</h4>
+                <p class="card__text">When an eval fails, auto-run improve_description.py from skill-creator to fix the skill and re-test.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="bar-chart-3"></i></div>
+                <h4 class="card__title">Mission Control Integration</h4>
+                <p class="card__text">Eval results feed into the Mission Control dashboard. Visual pass rate history per skill over time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 17: CTA ============ -->
+      <section>
+        <div class="slide slide--section slide--center">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="hexagon" style="width:18px;height:18px;color:var(--accent)"></i> Autonomee</div>
+            <nav class="header__nav"><span class="header__nav-item">autonomee.ai</span></nav>
+          </div>
+          <div class="content flex-center" style="flex-direction: column;">
+            <h1>Build Systems<br><span class="accent-text">That Test Themselves</span></h1>
+            <div class="contact-grid" style="width: 100%; max-width: 800px;">
+              <div class="contact-item">
+                <div class="contact-item__label">Dashboard</div>
+                <div class="contact-item__value">dashboard.autonomee.ai</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__label">Community</div>
+                <div class="contact-item__value">skool.com/autonomee</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__label">YouTube</div>
+                <div class="contact-item__value">youtube.com/@GodaGo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      controls: true,
+      controlsLayout: 'bottom-right',
+      controlsBackArrows: 'faded',
+      progress: true,
+      center: false,
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      width: 1280,
+      height: 720,
+      margin: 0,
+      minScale: 0.2,
+      maxScale: 2,
+      autoAnimate: true,
+      autoAnimateDuration: 0.7,
+      plugins: [RevealHighlight]
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
